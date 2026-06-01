@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search_PJ</title>
+  
+
+           <!-- styleing -->
+
+
+  <style>
+    *{
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body{
+      width: 100%;
+      height: 100vh;
+    }
+    .main{
+      width: 100%;
+      height: 100vh;
+      background-image: url('https://tse2.mm.bing.net/th/id/OIP._11T17VkAOJ3GqSsFX-LaQHaE7?cb=thfvnextfalcon&pid=ImgDet&w=474&h=315&rs=1&o=7&rm=3');
+      background-repeat: no-repeat;
+      background-size: cover;
+    }
+
+    h1{
+      padding-top: 0.31rem;
+      font-size: 4rem;
+      text-align: center;
+      color: rgba(0, 0, 0, 0.764);
+      font-weight: 650;
+      text-decoration: underline;
+    }
+
+    form{
+      margin-top: 1.4rem;
+      display: flex;
+      text-align: center;
+      justify-content: center;
+    }
+    
+    input{
+      border-radius: 5px;
+      text-align: center;
+      font-size: 1.95rem;
+      color: rgba(0, 0, 0, 0.662);
+    }
+
+    ul {
+      display: flex;
+      width: 100%;
+      align-items: center;
+      flex-direction: column;
+      list-style: none;
+      font-size: 2rem;
+      overflow-y: auto;
+      height: 80vh;
+      flex-wrap: nowrap;
+      
+      & li{
+        border: 2px solid black;
+        background-color: rgba(0, 0, 0, 0.682);
+        width: 23rem;
+        color: rgb(175, 175, 175);
+        padding: 5px 0 5px 0;
+        border-radius: 5px;
+        text-align: center;
+      }
+    }
+
+  .hl {
+    background: yellow;
+    color: black;
+     }
+
+  </style> 
+
+</head>
+
+       <!-- html content -->
+
+
+<body>
+  <div class="main">
+    <h1>Filter city or state</h1>
+    <form action="#">
+      <input type="text" id="search" name="search" class="search" placeholder="City or State">
+    </form>
+    <ul class="list">
+      <li>Filter for a City</li>
+      <li>or a State</li>
+    </ul>
+    
+  </div>
+              
+
+           <!-- javascript part -->
+
+
+  <script>
+  const adding=document.querySelector('.list') 
+  const cities=[];
+  const input=document.querySelector('.search')
+
+    const content = 'https://gist.githubusercontent.com/Miserlou/c5cd8364bf9b2420bb29/raw/2bf258763cdddd704f8ffd3ea9a3e81d25e2c6f6/cities.json'
+
+
+    const load=async ()=>{
+      try{
+        const response=await fetch(content)
+        const data=await response.json();
+        console.log(data)
+         await cities.push(...data);
+      } catch(e) {
+        console.log(e)
+
+      }
+    }
+    load();
+     
+
+
+    function second(wordmth,cities){
+      return cities.filter((place)=>{
+        const regex=new RegExp(wordmth,'gi')
+        return place.city.match(regex)  || place.state.match(regex)
+      })
+    }
+
+
+
+    function first(){
+
+      const result=second(this.value,cities)
+
+      const html= result.map((place)=>{ 
+           const regex=new RegExp(this.value,'gi')
+           const cityname=place.city.replace(regex,`<span class="hl">${this. value}</span>`)
+            const statename=place.state.replace(regex,`<span class="hl">${this.value}</span>`)
+           return ` <li>
+           <span class="name">${cityname}, ${statename}</span>
+            </li>`
+
+      }).join('');
+
+
+      adding.innerHTML=html;
+
+    }
+
+     input.addEventListener('change',first)
+     input.addEventListener('keyup',first)
+
+
+     </script>
+
+
+</body>
+</html>
